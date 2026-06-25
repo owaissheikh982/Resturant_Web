@@ -1,0 +1,459 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>EPICURE | Culinary Excellence</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&amp;family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline-variant": "#5b403f",
+                    "inverse-primary": "#bb152c",
+                    "tertiary": "#6fd8cc",
+                    "surface-container-lowest": "#0e0e0e",
+                    "on-surface": "#e5e2e1",
+                    "inverse-on-surface": "#313030",
+                    "error": "#ffb4ab",
+                    "surface-bright": "#3a3939",
+                    "error-container": "#93000a",
+                    "surface-container": "#201f1f",
+                    "surface": "#131313",
+                    "on-tertiary-container": "#00302c",
+                    "primary-fixed-dim": "#ffb3b1",
+                    "on-secondary": "#27313f",
+                    "secondary": "#bdc7d9",
+                    "surface-variant": "#353534",
+                    "primary": "#ffb3b1",
+                    "primary-fixed": "#ffdad8",
+                    "outline": "#ab8987",
+                    "surface-container-high": "#2a2a2a",
+                    "surface-tint": "#ffb3b1",
+                    "on-surface-variant": "#e4bebc",
+                    "surface-dim": "#131313",
+                    "on-error-container": "#ffdad6",
+                    "on-tertiary-fixed": "#00201d",
+                    "secondary-container": "#404a59",
+                    "on-secondary-fixed-variant": "#3d4756",
+                    "secondary-fixed": "#d9e3f6",
+                    "tertiary-fixed-dim": "#6fd8cc",
+                    "on-tertiary": "#003733",
+                    "on-error": "#690005",
+                    "background": "#131313",
+                    "on-primary-fixed-variant": "#92001c",
+                    "tertiary-fixed": "#8cf4e8",
+                    "primary-container": "#ff535b",
+                    "secondary-fixed-dim": "#bdc7d9",
+                    "on-tertiary-fixed-variant": "#00504a",
+                    "surface-container-highest": "#353534",
+                    "tertiary-container": "#2fa096",
+                    "inverse-surface": "#e5e2e1",
+                    "on-primary-fixed": "#410007",
+                    "on-background": "#e5e2e1",
+                    "on-secondary-fixed": "#121c2a",
+                    "on-secondary-container": "#afb9cb",
+                    "on-primary": "#680011",
+                    "on-primary-container": "#5b000e",
+                    "surface-container-low": "#1c1b1b",
+                    "crimson": "#E63946",
+                    "slate-gray": "#1F2937",
+                    "obsidian": "#0A0A0A"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "sm": "8px",
+                    "xl": "48px",
+                    "container-max": "1440px",
+                    "lg": "24px",
+                    "unit": "4px",
+                    "md": "16px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "headline-sm": ["Outfit"],
+                    "headline-md": ["Outfit"],
+                    "body-sm": ["Inter"],
+                    "display-lg": ["Outfit"],
+                    "display-lg-mobile": ["Outfit"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-bold": ["Inter"],
+                    "mono-data": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-bold": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "mono-data": ["14px", {"lineHeight": "20px", "letterSpacing": "-0.01em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0A0A0A;
+            color: #e5e2e1;
+            scroll-behavior: smooth;
+        }
+        .glass-card {
+            background: rgba(31, 41, 55, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-nav {
+            background: rgba(31, 41, 55, 0.6);
+            backdrop-filter: blur(20px);
+        }
+        .crimson-glow {
+            box-shadow: 0px 10px 30px rgba(230, 57, 70, 0.3);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .text-gradient-crimson {
+            background: linear-gradient(to right, #ffb3b1, #E63946);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md antialiased">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 glass-nav border-b border-white/10 shadow-xl">
+<div class="flex justify-between items-center h-20 px-gutter max-w-container-max mx-auto">
+<div class="flex items-center gap-xl">
+<span class="font-headline-md text-headline-md font-bold tracking-tighter text-primary">EPICURE</span>
+<div class="hidden md:flex gap-lg">
+<a class="font-label-bold text-label-bold text-primary font-bold border-b-2 border-primary pb-1" href="#">Reservations</a>
+<a class="font-label-bold text-label-bold text-on-surface hover:text-primary transition-colors" href="#">Catering</a>
+<a class="font-label-bold text-label-bold text-on-surface hover:text-primary transition-colors" href="#">Events</a>
+<a class="font-label-bold text-label-bold text-on-surface hover:text-primary transition-colors" href="#">Membership</a>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="px-md py-sm font-label-bold text-label-bold text-on-surface hover:text-primary transition-colors">Location</button>
+<button class="bg-primary-container text-on-primary-container px-lg py-sm rounded-lg font-label-bold text-label-bold scale-95 active:scale-90 transition-transform">Sign In</button>
+<button class="md:hidden text-on-surface">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+</nav>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative h-[870px] min-h-[600px] flex items-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-cover bg-center bg-no-repeat transition-transform duration-1000 scale-105" data-alt="A cinematic, high-contrast close-up shot of a perfectly seared gourmet steak topped with a sprig of fresh rosemary and melting garlic butter. The lighting is dramatic and moody, emphasizing the rich textures and deep colors. The background is a dark, upscale kitchen with blurred warm lights. Deep obsidian and crimson tones dominate the composition for a premium look." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCcz46ENsAxhJkbLHNyMi1H1uKBePVbN3K49yUZ-yje-rdu6nQ76Ub5NTiQAdVBn4-eyWWcAOUvelJ-vOb862lbsGRs_M82VLqfVdiQ3eaUAJdu8qrkp1OXK35_xDc34ZVHyMqrhelYexizeKW9aWb5M8BV-YMkIDXvKWxAQdpYQXQKI2a03nmZbPpOqIPaW4A4jQ4CRRj07tNFbByzsE6-Ml_dHIcU_xufl7eX7cN7Q9VezUcXbL7OxUnUQGlu62fVphfEEFfJE3Ni')">
+</div>
+<div class="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/60 to-transparent"></div>
+</div>
+<div class="relative z-10 px-gutter max-w-container-max mx-auto w-full">
+<div class="max-w-2xl">
+<h1 class="font-display-lg text-display-lg mb-md leading-none text-on-surface">
+                        CULINARY <br><span class="text-gradient-crimson">EXCELLENCE,</span> <br>DELIVERED.
+                    </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-xl max-w-lg">
+                        Experience the finest dining from the city's most exclusive kitchens, delivered with precision and sophistication to your doorstep.
+                    </p>
+<div class="glass-card p-sm rounded-xl flex items-center max-w-xl">
+<span class="material-symbols-outlined px-md text-primary">location_on</span>
+<input class="bg-transparent border-none focus:ring-0 w-full text-on-surface placeholder:text-on-surface-variant/50 font-body-md py-sm" placeholder="Enter your delivery location" type="text">
+<button class="bg-crimson crimson-glow text-white px-xl py-md rounded-lg font-label-bold hover:brightness-110 transition-all ml-sm">
+                            EXPLORE
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Categories Section -->
+<section class="py-xl px-gutter max-w-container-max mx-auto">
+<div class="flex justify-between items-end mb-lg">
+<div>
+<span class="text-primary font-label-bold tracking-widest uppercase">Curated Collections</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Browse by Category</h2>
+</div>
+<div class="flex gap-sm">
+<button class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/10 transition-all">
+<span class="material-symbols-outlined text-sm">arrow_back</span>
+</button>
+<button class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/10 transition-all">
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-gutter">
+<!-- Category Card -->
+<div class="group relative aspect-[4/5] rounded-xl overflow-hidden glass-card cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="A sophisticated top-down shot of a gold-rimmed plate with a minimalist Michelin-star appetizer. The background is a dark, textured slate surface. Subtle crimson accents from microgreens provide a pop of color. The lighting is sharp and professional, creating high-contrast shadows." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCWQM-aTSkiNM4FbzDn3XpXG24-0G8pIr4PN-vEXSW6HJCqZTKhNwN2MueLccBJJ4yedbCjLPICugOzQCn_BTX9dqIpkdSyWINMtbpfWM1yhIPj-RU1n88mlkiwqESXjvDnBSrd5OzbFdlr6OpYOfUlUTR8ca8swfs9UTJFH_q1fnJr0E-FeoOoKkgR2s-X12SdC0bftet8Bir_9_6xAs77yrqktX_ZZwz4cx8C3P7FURVOiQoIs0aaOMR99fCcggSzhjfyvXOzYGLY')">
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-lg w-full">
+<h3 class="font-headline-sm text-headline-sm text-white mb-xs">Gourmet</h3>
+<p class="font-label-bold text-label-bold text-primary opacity-0 group-hover:opacity-100 transition-opacity">VIEW SELECTION</p>
+</div>
+</div>
+<div class="group relative aspect-[4/5] rounded-xl overflow-hidden glass-card cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="A modern, high-end presentation of artisan burgers and hand-cut truffle fries on a matte black wooden board. The lighting highlights the glistening sauce and vibrant green lettuce. The overall aesthetic is dark, moody, and premium, with a focus on rich textures and high-contrast visuals." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA0jzNKiBAU2uRVDBRyDQfjpzVxKn2FCMtwBYYzjlGO-lfpONlPph0hdWevAheftwv0lqWAOaQipqSZQ8maWEVCP4SwDrcKkaPX74I-wVxiI1wVqr-c_FkR2S1LugVni6x86mDkrqStXA1juxeaHXslbVyPtZ67_V3aCt20QlPaPLkG_F0G8mphHnzTJsGdm8bxmWO0hK09GackY5SWwq_MG0X8c-mhJwPQ47MSvmSV7mwvNKrO7ju1kKtysHWuK3zGe3zaLNlck3SR')">
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-lg w-full">
+<h3 class="font-headline-sm text-headline-sm text-white mb-xs">Quick Bites</h3>
+<p class="font-label-bold text-label-bold text-primary opacity-0 group-hover:opacity-100 transition-opacity">VIEW SELECTION</p>
+</div>
+</div>
+<div class="group relative aspect-[4/5] rounded-xl overflow-hidden glass-card cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="A vibrant, architectural salad bowl featuring colorful heirloom tomatoes, avocado slices, and edible flowers. The bowl is set against a dark, minimalist background. The lighting is bright but soft, emphasizing the freshness of the ingredients. High-contrast colors of red, green, and dark obsidian dominate." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDenhJchDlk2-ebmD5dYKYDm7koMVjOazKUUa066c24cyDqp7I7KJcs3KN-cSCV9To9Dy4MaYKa4jD-7V2MV0VGHNhVCST_YxtTJ6wPqfXcXyK9yLJ_8AlUyM9SAy_yQOn140VufPgx4I_u4h_kyGZIF2BG0OUU_8EcqforMy1Fy_QEMjQZTU5qDhKgcYmDhPgRvbhcPrLNeQHGpOrCcvwRTFOoCSynrtnqVp18xhk5C7i_n9BLcPhNXYgpoD_qPbS4JC7eM_CLTxiG')">
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-lg w-full">
+<h3 class="font-headline-sm text-headline-sm text-white mb-xs">Healthy</h3>
+<p class="font-label-bold text-label-bold text-primary opacity-0 group-hover:opacity-100 transition-opacity">VIEW SELECTION</p>
+</div>
+</div>
+<div class="group relative aspect-[4/5] rounded-xl overflow-hidden glass-card cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="An exquisite chocolate soufflé with a molten center, dusted with fine powdered sugar and garnished with a single deep red raspberry. The dessert sits on a dark ceramic plate in a low-light, high-end restaurant setting. The focus is sharp on the texture of the chocolate and the vibrant red fruit." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAKQNnFA5DrEtgW8U0dfmb7qxaFehhbMwTCVk-3PbR6WmK1kSAgTjiOae8FjFDQeUozwDtI4GHQJyOuxltWHtaoFW0a_hVmifyElw9MyJNhs01Mro-1RBL0dwniN6y2_62cm5xUKz2Yc5ACy0Ertoeo0BEZOrP6v7NSLyOwoZ6Hsny7T70U3_qLzuUaY8wKBFo3l9qoUCfai3rfRpoJOvse5qvhfdMuC9FR9C4hHwQobucEwBmrlrQsiaLSUDRPt_bpiDzL6BcxC72j')">
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-lg w-full">
+<h3 class="font-headline-sm text-headline-sm text-white mb-xs">Desserts</h3>
+<p class="font-label-bold text-label-bold text-primary opacity-0 group-hover:opacity-100 transition-opacity">VIEW SELECTION</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Restaurants Section -->
+<section class="py-xl bg-surface-container-low">
+<div class="px-gutter max-w-container-max mx-auto">
+<div class="mb-lg">
+<h2 class="font-headline-md text-headline-md text-on-surface">Signature Establishments</h2>
+<p class="font-body-md text-on-surface-variant">Exceptional culinary talent selected for the Epicure ecosystem.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+<!-- Restaurant Card -->
+<div class="glass-card rounded-xl overflow-hidden group">
+<div class="relative h-56 overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="A stunning view of a high-end sushi bar with master chefs at work. The lighting is focused and cinematic, highlighting the fresh fish and precise movements. The overall mood is professional and elegant, with deep shadows and warm wood tones contrasted by cool obsidian surfaces." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCcN1ALy2a_4bRyc3c3YmdycoNd44i9iW3YCqj3a5MlA7LYvasw3g00BXkywykAeGb4Wxo6Wc5Ay2uMmiV-hOGVHIel7gCfeV39patSojWKpBKDQyKtEioWH3SYkJxI_pBj_a9nUfmbMFdxniBxMNk9LWMf3g9BEAKAv8yXHUXQ2UMcp_Aa1-Pmcngtq2mQ6QqlvOhciGsFvrD9eorN9GwobqrXOBtV4yOXeQfQ4p_Gt80aFSUoHV9subtPRYrgXwAvsL0lqF1-oPpo')">
+</div>
+<div class="absolute top-md right-md bg-obsidian/80 backdrop-blur-md px-sm py-xs rounded flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-bold text-white">4.9</span>
+</div>
+</div>
+<div class="p-lg">
+<div class="flex justify-between items-start mb-sm">
+<h3 class="font-headline-sm text-on-surface">OMAKASE NOIR</h3>
+<span class="bg-primary/10 text-primary font-label-bold text-[10px] px-sm py-1 rounded tracking-widest uppercase">Premium</span>
+</div>
+<p class="font-body-sm text-on-surface-variant mb-md">Traditional Edomae-style sushi with a contemporary dark aesthetic. Hand-selected seasonal seafood.</p>
+<div class="flex items-center justify-between border-t border-white/5 pt-md">
+<div class="flex gap-md">
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span class="font-label-bold text-[11px]">25-40 MIN</span>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">restaurant</span>
+<span class="font-label-bold text-[11px]">JAPANESE</span>
+</div>
+</div>
+<button class="text-primary font-label-bold flex items-center gap-xs group-hover:gap-sm transition-all">
+                                    ORDER <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<div class="glass-card rounded-xl overflow-hidden group">
+<div class="relative h-56 overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="The interior of a sleek, modern Italian bistro with a large wood-fired oven glowing in the background. The design is minimalist with marble countertops and dark leather seating. Deep red accents from wine bottles and soft lighting create a sophisticated and inviting atmosphere for premium dining." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBhW859sM8A0g8muQHCOxNSBhw8DHXFwRLoLj6KgDh-PKbr-YdhpPloejD6BqN2R6L3KjVETpiYaVaiaXvIJvJpNiVrCUzYbBEF3L1Fe9IHG4G41qDn3qnJ5CjPSDCKQ2cf3UeEFy1YmhggtVPUeYpDBpjhw7vGimoDHF3cckPWWDAgG8CBwyDpT156EWbPeCvDfQIEeLaNnUqx28XHzOPET84Mbd43ZGfE2YZBnshcJZiI1SELLqS19mNcfhZ_SGlMqQlZrk4NSWBk')">
+</div>
+<div class="absolute top-md right-md bg-obsidian/80 backdrop-blur-md px-sm py-xs rounded flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-bold text-white">4.7</span>
+</div>
+</div>
+<div class="p-lg">
+<div class="flex justify-between items-start mb-sm">
+<h3 class="font-headline-sm text-on-surface">MARBLE &amp; VINE</h3>
+<span class="bg-primary/10 text-primary font-label-bold text-[10px] px-sm py-1 rounded tracking-widest uppercase">Elite</span>
+</div>
+<p class="font-body-sm text-on-surface-variant mb-md">Artisan wood-fired pizzas and curated wine pairings from the heart of the Mediterranean.</p>
+<div class="flex items-center justify-between border-t border-white/5 pt-md">
+<div class="flex gap-md">
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span class="font-label-bold text-[11px]">20-35 MIN</span>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">restaurant</span>
+<span class="font-label-bold text-[11px]">ITALIAN</span>
+</div>
+</div>
+<button class="text-primary font-label-bold flex items-center gap-xs group-hover:gap-sm transition-all">
+                                    ORDER <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<div class="glass-card rounded-xl overflow-hidden group">
+<div class="relative h-56 overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="A clean, bright, yet moody presentation of a modern French brasserie. White table cloths are contrasted with dark wood paneling and obsidian accents. The scene is elegant and high-end, focusing on fine craftsmanship and a luxury dining experience with a deep obsidian and crimson palette." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAVZsCTlF2Hl50DlwS4gT4ZpvQNuVeUpRDD-iBcHnWBHW-ERcQl8OX7BenNEq3PHPHRLcc--Pys2TjTpdlCyO353fdTP1pKOhallE3oECuency8zjWz-Ihz_gNhQz25hdo3iiMwtYEJFYZE9TbsO7ZerOUjme77u9aWRTmWJ2wDEBSnrQeLXXJXxTaf2tnkzMHKDb_TfWscnfmJFZKnN8nV0EgivtrMqyFtFGPVZDugvM0NxpWZB2Py4OqITI6dO0wJnrCeAEKKPiX_')">
+</div>
+<div class="absolute top-md right-md bg-obsidian/80 backdrop-blur-md px-sm py-xs rounded flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-bold text-white">4.8</span>
+</div>
+</div>
+<div class="p-lg">
+<div class="flex justify-between items-start mb-sm">
+<h3 class="font-headline-sm text-on-surface">L'ART DE VIVRE</h3>
+<span class="bg-primary/10 text-primary font-label-bold text-[10px] px-sm py-1 rounded tracking-widest uppercase">Signature</span>
+</div>
+<p class="font-body-sm text-on-surface-variant mb-md">Classical French technique meets modern innovation. Refined comfort for the sophisticated palate.</p>
+<div class="flex items-center justify-between border-t border-white/5 pt-md">
+<div class="flex gap-md">
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span class="font-label-bold text-[11px]">40-55 MIN</span>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">restaurant</span>
+<span class="font-label-bold text-[11px]">FRENCH</span>
+</div>
+</div>
+<button class="text-primary font-label-bold flex items-center gap-xs group-hover:gap-sm transition-all">
+                                    ORDER <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- App Promo Section -->
+<section class="py-xl relative overflow-hidden">
+
+<div class="px-gutter max-w-container-max mx-auto relative z-10">
+<div class="glass-card rounded-3xl p-xl flex flex-col md:flex-row items-center gap-xl overflow-hidden">
+<div class="flex-1 space-y-md">
+<span class="bg-crimson/20 text-crimson font-label-bold px-md py-1 rounded-full uppercase tracking-tighter">Mobile Exclusive</span>
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface">The Epicure Experience <br>in your pocket.</h2>
+<p class="font-body-lg text-on-surface-variant max-w-md">Unlock real-time order tracking, exclusive member-only menus, and seamless reservations with our native mobile application.</p>
+<div class="flex flex-wrap gap-md pt-lg">
+<div class="flex items-center gap-md bg-obsidian p-sm rounded-xl border border-white/10">
+<div class="w-24 h-24 bg-white p-1 rounded-lg">
+<img class="w-full h-full object-contain" data-alt="A high-quality, professional QR code graphic designed for a premium luxury brand. The QR code is rendered with sharp, clean lines in black and white, framed by a minimal slate gray border with subtle crimson accents. The design communicates security, technology, and high-end hospitality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD05tl4GNJfI5U76zwotlcQyttwQS7BBkuAqjhSDsf0ra1pgVu1gp18RwZJZptAT_5u6J2lPGUd6hQjuIf2Ka4bfqHBDw5aeAElH0Uu9AoQX881n5QNb-rLB5FwJ3z_qo_qCG5XsekYOGtLtaHFgFV0kx4uy3OMLu8yccILu5bOcr-mfUOsHCSfogXhpI7Vs0INKwMXjw5-zyVzL7y4j0n141w6cWAIw6kVbZxeWpsKx1lZjHEz5QZF6iMJ_IBjQc-SosfdQ9ZcTdRX">
+</div>
+<div>
+<p class="font-label-bold text-on-surface-variant">SCAN TO DOWNLOAD</p>
+<p class="text-[10px] text-white/40">iOS &amp; Android Compatible</p>
+</div>
+</div>
+<div class="flex flex-col gap-sm justify-center">
+<button class="bg-obsidian border border-white/10 px-lg py-sm rounded-lg flex items-center gap-md hover:bg-white/5 transition-all">
+<span class="material-symbols-outlined text-primary">apps</span>
+<div class="text-left">
+<p class="text-[10px] uppercase font-label-bold text-white/50">Download on the</p>
+<p class="font-bold">App Store</p>
+</div>
+</button>
+<button class="bg-obsidian border border-white/10 px-lg py-sm rounded-lg flex items-center gap-md hover:bg-white/5 transition-all">
+<span class="material-symbols-outlined text-primary">play_books</span>
+<div class="text-left">
+<p class="text-[10px] uppercase font-label-bold text-white/50">Get it on</p>
+<p class="font-bold">Google Play</p>
+</div>
+</button>
+</div>
+</div>
+</div>
+<div class="flex-1 relative hidden md:block">
+<div class="relative z-10 w-full h-[500px] bg-cover bg-center rounded-2xl crimson-glow border border-white/10" data-alt="A high-fidelity mobile UI mockup showcasing the Epicure app's dark-mode interface. The screen displays a vibrant dish of sushi with high-contrast crimson buttons and glassmorphic navigation bars. The phone is held by a hand in a stylishly lit, dark upscale environment. The lighting emphasizes the sleek, premium nature of the application." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC0KgALXi-4gxWMgHLKtqnp70nkRcCR-Qg1_q7_6HfVnQuOeYde2O1asJSDlzo6Wp23XLdzOE4QCrieoilvCL4y46MpSpQHAWjVVNDevcr6K6tt1d2Jhoh6iT4UHD-2p50JoyGA9q4o-L17Hke0IkSkTLH_UtlWlsPpba5lfGPgeHWDE5PyAqJruQSYIi-Y0uCYGnFQxsg5n-fcXOjE0XrIkbv3owRJShdtr306wUkPCT9qg2Sv9xp924TSC-FbkL7UDlUxPLgkr-kF')">
+</div>
+<div class="absolute -bottom-10 -right-10 w-64 h-64 bg-primary/20 rounded-full blur-[100px]"></div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-xl bg-surface border-t border-outline-variant">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-gutter max-w-container-max mx-auto">
+<div class="col-span-1 md:col-span-1">
+<span class="font-headline-sm text-headline-sm font-bold text-primary mb-md block">EPICURE</span>
+<p class="font-body-sm text-on-surface-variant">Setting the standard for premium hospitality and culinary logistics across the globe.</p>
+</div>
+<div class="flex flex-col gap-sm">
+<h4 class="font-label-bold text-label-bold text-on-surface mb-xs">COMPANY</h4>
+<a class="font-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Sustainability</a>
+<a class="font-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Careers</a>
+<a class="font-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Partner Portal</a>
+</div>
+<div class="flex flex-col gap-sm">
+<h4 class="font-label-bold text-label-bold text-on-surface mb-xs">LEGAL</h4>
+<a class="font-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+</div>
+<div class="flex flex-col gap-sm">
+<h4 class="font-label-bold text-label-bold text-on-surface mb-xs">NEWSLETTER</h4>
+<div class="flex border-b border-white/20 pb-xs">
+<input class="bg-transparent border-none focus:ring-0 w-full text-on-surface py-xs font-body-sm" placeholder="Your email address" type="email">
+<button class="text-primary"><span class="material-symbols-outlined">east</span></button>
+</div>
+</div>
+</div>
+<div class="mt-xl pt-lg border-t border-white/5 px-gutter max-w-container-max mx-auto">
+<p class="font-body-sm text-body-sm text-on-surface-variant opacity-80">© 2024 EPICURE ECOSYSTEM. ALL RIGHTS RESERVED.</p>
+</div>
+</footer>
+<script>
+        // Micro-interactions and parallax effects
+        document.addEventListener('mousemove', (e) => {
+            const moveX = (e.clientX - window.innerWidth / 2) * 0.01;
+            const moveY = (e.clientY - window.innerHeight / 2) * 0.01;
+            
+            const heroBg = document.querySelector('section div div[data-alt*="steak"]');
+            if (heroBg) {
+                heroBg.style.transform = `scale(1.05) translate(${moveX}px, ${moveY}px)`;
+            }
+        });
+
+        // Intersection observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+            observer.observe(card);
+        });
+    </script>
+</body></html>

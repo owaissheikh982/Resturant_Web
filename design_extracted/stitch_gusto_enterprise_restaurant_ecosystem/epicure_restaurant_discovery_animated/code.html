@@ -1,0 +1,571 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>EPICURE | Discover Premium Dining</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&amp;family=Inter:wght@400;500;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Outfit:wght@100..900&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(31, 41, 55, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .crimson-glow {
+            box-shadow: 0px 10px 30px rgba(230, 57, 70, 0.2);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #E63946;
+            border-radius: 10px;
+        }
+        body {
+            background-color: #0A0A0A;
+            color: #E5E2E1;
+        }
+        .glass-input {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#2a2a2a",
+                        "on-secondary": "#27313f",
+                        "surface-container-highest": "#353534",
+                        "inverse-surface": "#e5e2e1",
+                        "on-secondary-fixed-variant": "#3d4756",
+                        "inverse-primary": "#bb152c",
+                        "surface-dim": "#131313",
+                        "inverse-on-surface": "#313030",
+                        "surface": "#131313",
+                        "tertiary": "#6fd8cc",
+                        "on-tertiary": "#003733",
+                        "on-secondary-container": "#afb9cb",
+                        "on-error": "#690005",
+                        "on-error-container": "#ffdad6",
+                        "surface-container": "#201f1f",
+                        "surface-tint": "#ffb3b1",
+                        "surface-container-low": "#1c1b1b",
+                        "outline": "#ab8987",
+                        "tertiary-container": "#2fa096",
+                        "on-primary-container": "#5b000e",
+                        "surface-variant": "#353534",
+                        "on-background": "#e5e2e1",
+                        "outline-variant": "#5b403f",
+                        "background": "#131313",
+                        "on-surface-variant": "#e4bebc",
+                        "primary-container": "#ff535b",
+                        "primary": "#ffb3b1",
+                        "on-primary-fixed-variant": "#92001c",
+                        "secondary-fixed-dim": "#bdc7d9",
+                        "primary-fixed": "#ffdad8",
+                        "on-tertiary-fixed": "#00201d",
+                        "error": "#ffb4ab",
+                        "tertiary-fixed": "#8cf4e8",
+                        "secondary-container": "#404a59",
+                        "on-primary": "#680011",
+                        "surface-container-lowest": "#0e0e0e",
+                        "surface-bright": "#3a3939",
+                        "secondary": "#bdc7d9",
+                        "on-secondary-fixed": "#121c2a",
+                        "on-tertiary-fixed-variant": "#00504a",
+                        "on-primary-fixed": "#410007",
+                        "primary-fixed-dim": "#ffb3b1",
+                        "on-tertiary-container": "#00302c",
+                        "secondary-fixed": "#d9e3f6",
+                        "on-surface": "#e5e2e1",
+                        "error-container": "#93000a",
+                        "tertiary-fixed-dim": "#6fd8cc",
+                        "slate-gray": "#1F2937",
+                        "crimson-red": "#E63946"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "container-max": "1440px",
+                        "md": "16px",
+                        "gutter": "24px",
+                        "xs": "4px",
+                        "unit": "4px",
+                        "sm": "8px",
+                        "xl": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Outfit"],
+                        "display-lg": ["Outfit"],
+                        "body-sm": ["Inter"],
+                        "mono-data": ["Inter"],
+                        "headline-sm": ["Outfit"],
+                        "body-md": ["Inter"],
+                        "label-bold": ["Inter"],
+                        "body-lg": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-body-md text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<!-- Header / TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-slate-gray/60 backdrop-blur-xl border-b border-white/10 shadow-xl">
+<div class="flex justify-between items-center h-20 px-gutter max-w-container-max mx-auto">
+<div class="flex items-center gap-xl h-full">
+<div class="flex items-center gap-2">
+<div class="w-10 h-10 cursor-pointer" id="brand-animation"></div>
+<a class="font-headline-md text-headline-md font-bold tracking-tighter text-primary" href="#">EPICURE</a>
+</div>
+<nav class="hidden md:flex gap-lg">
+<a class="text-on-surface hover:text-primary transition-colors font-label-bold text-label-bold" href="#">Reservations</a>
+<a class="text-on-surface hover:text-primary transition-colors font-label-bold text-label-bold" href="#">Catering</a>
+<a class="text-on-surface hover:text-primary transition-colors font-label-bold text-label-bold" href="#">Events</a>
+<a class="text-on-surface hover:text-primary transition-colors font-label-bold text-label-bold" href="#">Membership</a>
+</nav>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="glass-input border border-outline-variant rounded-lg pl-10 pr-4 py-2 text-body-sm focus:outline-none focus:ring-1 focus:ring-primary-container w-64 lg:w-96 transition-all" placeholder="Search cuisine, restaurants..." type="text">
+</div>
+<button class="text-on-surface font-label-bold text-label-bold hover:bg-white/5 px-4 py-2 rounded-lg transition-all">Location</button>
+<button class="bg-primary-container text-on-primary-container px-6 py-2 rounded-lg font-label-bold text-label-bold hover:scale-95 transition-transform active:scale-90">Sign In</button>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-xl px-gutter max-w-container-max mx-auto min-h-screen">
+<!-- Trending Now Carousel -->
+<section class="mb-xl">
+<div class="flex justify-between items-end mb-md">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary">Trending Now</h2>
+<p class="text-on-surface-variant font-body-sm">The most coveted tables in the city this week.</p>
+</div>
+<div class="flex gap-sm">
+<button class="p-2 glass-card rounded-full hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="p-2 glass-card rounded-full hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="flex gap-lg overflow-x-auto pb-4 custom-scrollbar snap-x">
+<!-- Trending Card 1 -->
+<div class="min-w-[300px] md:min-w-[400px] snap-start group relative">
+<div class="relative h-56 rounded-xl overflow-hidden glass-card transition-all duration-500 group-hover:shadow-[0_0_30px_rgba(255,83,91,0.2)] group-hover:border-primary-container/30">
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-10"></div>
+<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A cinematic, high-angle shot of a luxurious dark-themed sushi bar with crimson neon accents. Skilled chefs in dark uniforms prepare vibrant salmon and tuna nigiri under precise spotlights. The atmosphere is moody, sophisticated, and high-end, utilizing deep obsidian and slate gray tones typical of the Epicure brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWD59I5-JxznjNM21xRHaxLAJdRUYvW-l9JvuL8pckRc60ILXC72w3115e5MMwc1uXqwZ-AdIrYwAWuOT5Yatu9tnCHY5fCQ9k5Ke3q_UrHbGMgphGEtaPz-etU7jO43izT5BjH1py_deg2Ug1aFBJIRZAonOGsyVmIYsrT3QBZ15_4lEQeX6zKlSDegK7CRMVfc6i0rypiEdd_WT3yRREp0wOICzdFuC0WXclSHLa1Idrb4sc-81MSdgTQqCumL6nIHlEY0lyyROZ">
+<div class="absolute bottom-4 left-4 z-20">
+<span class="bg-primary-container/90 text-on-primary-container text-[10px] uppercase font-bold tracking-widest px-2 py-1 rounded-sm mb-2 inline-block">Michelin Selection</span>
+<h3 class="font-headline-sm text-headline-sm text-white">Orizaba Sushi Lounge</h3>
+<p class="text-white/70 text-body-sm">Downtown • Japanese Cuisine</p>
+</div>
+</div>
+</div>
+<!-- Trending Card 2 -->
+<div class="min-w-[300px] md:min-w-[400px] snap-start group relative">
+<div class="relative h-56 rounded-xl overflow-hidden glass-card transition-all duration-500 group-hover:shadow-[0_0_30px_rgba(255,83,91,0.2)] group-hover:border-primary-container/30">
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-10"></div>
+<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A stylish outdoor terrace at night overlooking a cityscape. Modern fire pits illuminate obsidian stone tables where guests enjoy colorful cocktails. The lighting is low and warm, casting long shadows. Glassware and silverware glisten under soft amber spotlights, set against a dark obsidian sky." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIflbCpAD0tch5pbXjjqcV-gMFw9Q9D_bVrYzx2NpA4JZCulRoA3K8PgK493MoPR2beb1mVsHfb1VrGHRpWq2Ffh2Swx17SKOlH2Pgrea_eQy3LFoRKzFHVdumAkso8SyNsbVdgnUoPNn3beulO5U0sUjGMaLcpB7FlhV1nYvG0jJEvtlDY-gmKkf3OUvcl2bnoqYQcNxlhWnwhRZoyXukvkhoWZgTPA-9WxUIl1q1UVg0U1QnEn9_UD0_ce9e8hcsSRLocEXKNaOy">
+<div class="absolute bottom-4 left-4 z-20">
+<span class="bg-tertiary-container/90 text-on-tertiary-container text-[10px] uppercase font-bold tracking-widest px-2 py-1 rounded-sm mb-2 inline-block">Popular Choice</span>
+<h3 class="font-headline-sm text-headline-sm text-white">Veranda Heights</h3>
+<p class="text-white/70 text-body-sm">Southside • European Fusion</p>
+</div>
+</div>
+</div>
+<!-- Trending Card 3 -->
+<div class="min-w-[300px] md:min-w-[400px] snap-start group relative">
+<div class="relative h-56 rounded-xl overflow-hidden glass-card transition-all duration-500 group-hover:shadow-[0_0_30px_rgba(255,83,91,0.2)] group-hover:border-primary-container/30">
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-10"></div>
+<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="An industrial-chic steakhouse interior with exposed brick walls painted deep gray. Large cuts of premium beef are displayed in a dry-aging room behind glass. Red ambient lighting emphasizes the textures of leather booths and dark wood tables. The setting is masculine, bold, and evokes a sense of culinary authority." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2EbVj4GI3pGyxq0uprc70WWGOdk7hfeqnzOzICMXJj2Y5HUJedUa85k3LS-Sa13M1V_FfZYJgNa62BKEUcKwW_kQSkNoMYOJfRaF9V3eqyngBs7S2JFWVbz4lLJw9EkUTgkkSaH_hlNswf2tBMNUYoWE2sP9L0Hr12--lCYH90QWBBE15hlwj3yey7GLIINdlSZgfiFuQ_mKLPCAc1GC__ZmjN4S579NsEQO170EbV4byXx9outQ1XaGbcKE0Uwh5yeBoExofLXr8">
+<div class="absolute bottom-4 left-4 z-20">
+<span class="bg-primary-container/90 text-on-primary-container text-[10px] uppercase font-bold tracking-widest px-2 py-1 rounded-sm mb-2 inline-block">New Arrival</span>
+<h3 class="font-headline-sm text-headline-sm text-white">Iron &amp; Ember</h3>
+<p class="text-white/70 text-body-sm">West Port • Steakhouse</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<div class="flex flex-col lg:flex-row gap-gutter">
+<!-- Filters Sidebar -->
+<aside class="w-full lg:w-72 flex-shrink-0">
+<div class="glass-card rounded-xl p-lg sticky top-24">
+<div class="flex justify-between items-center mb-lg">
+<h3 class="font-headline-sm text-headline-sm">Filters</h3>
+<button class="text-primary text-body-sm hover:underline">Clear all</button>
+</div>
+<!-- Category: Cuisine -->
+<div class="mb-lg">
+<label class="font-label-bold text-label-bold uppercase tracking-widest text-on-surface-variant block mb-sm">Cuisine</label>
+<div class="space-y-2">
+<label class="flex items-center gap-sm cursor-pointer group">
+<input class="rounded border-outline-variant bg-surface-container-lowest text-primary-container focus:ring-primary-container" type="checkbox">
+<span class="text-body-sm group-hover:text-primary transition-colors">Japanese</span>
+</label>
+<label class="flex items-center gap-sm cursor-pointer group">
+<input checked="" class="rounded border-outline-variant bg-surface-container-lowest text-primary-container focus:ring-primary-container" type="checkbox">
+<span class="text-body-sm text-primary transition-colors">Italian</span>
+</label>
+<label class="flex items-center gap-sm cursor-pointer group">
+<input class="rounded border-outline-variant bg-surface-container-lowest text-primary-container focus:ring-primary-container" type="checkbox">
+<span class="text-body-sm group-hover:text-primary transition-colors">French</span>
+</label>
+<label class="flex items-center gap-sm cursor-pointer group">
+<input class="rounded border-outline-variant bg-surface-container-lowest text-primary-container focus:ring-primary-container" type="checkbox">
+<span class="text-body-sm group-hover:text-primary transition-colors">Fusion</span>
+</label>
+</div>
+</div>
+<!-- Category: Price -->
+<div class="mb-lg">
+<label class="font-label-bold text-label-bold uppercase tracking-widest text-on-surface-variant block mb-sm">Price Range</label>
+<div class="flex gap-2">
+<button class="flex-1 py-2 glass-card rounded text-body-sm hover:border-primary-container transition-colors">$</button>
+<button class="flex-1 py-2 glass-card rounded text-body-sm border-primary-container text-primary-container">$$</button>
+<button class="flex-1 py-2 glass-card rounded text-body-sm hover:border-primary-container transition-colors">$$$</button>
+<button class="flex-1 py-2 glass-card rounded text-body-sm hover:border-primary-container transition-colors">$$$$</button>
+</div>
+</div>
+<!-- Category: Rating -->
+<div class="mb-lg">
+<label class="font-label-bold text-label-bold uppercase tracking-widest text-on-surface-variant block mb-sm">Min Rating</label>
+<div class="flex items-center gap-md">
+<input class="w-full h-1 bg-surface-container rounded-lg appearance-none cursor-pointer accent-primary-container" max="5" min="3" step="0.5" type="range">
+<span class="font-mono-data text-mono-data text-primary">4.0+</span>
+</div>
+</div>
+<!-- Category: Dietary -->
+<div class="mb-lg">
+<label class="font-label-bold text-label-bold uppercase tracking-widest text-on-surface-variant block mb-sm">Dietary</label>
+<div class="space-y-2">
+<label class="flex items-center gap-sm cursor-pointer group">
+<input class="rounded border-outline-variant bg-surface-container-lowest text-primary-container focus:ring-primary-container" type="checkbox">
+<span class="text-body-sm group-hover:text-primary transition-colors">Vegan Friendly</span>
+</label>
+<label class="flex items-center gap-sm cursor-pointer group">
+<input class="rounded border-outline-variant bg-surface-container-lowest text-primary-container focus:ring-primary-container" type="checkbox">
+<span class="text-body-sm group-hover:text-primary transition-colors">Gluten Free</span>
+</label>
+</div>
+</div>
+<!-- Category: Delivery Time -->
+<div>
+<label class="font-label-bold text-label-bold uppercase tracking-widest text-on-surface-variant block mb-sm">Delivery Time</label>
+<select class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2 text-body-sm focus:outline-none focus:ring-1 focus:ring-primary-container">
+<option>Under 30 mins</option>
+<option>Under 45 mins</option>
+<option>Any time</option>
+</select>
+</div>
+</div>
+</aside>
+<!-- Results Grid -->
+<div class="flex-grow">
+<div class="flex justify-between items-center mb-lg">
+<h2 class="font-headline-sm text-headline-sm">248 Results <span class="text-on-surface-variant text-body-md font-normal">Found</span></h2>
+<div class="flex gap-sm">
+<button class="flex items-center gap-xs px-4 py-2 glass-card rounded-lg text-body-sm border-primary-container text-primary">
+<span class="material-symbols-outlined text-[18px]">grid_view</span>
+                        Grid
+                    </button>
+<button class="flex items-center gap-xs px-4 py-2 glass-card rounded-lg text-body-sm hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">map</span>
+                        Map
+                    </button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-2 gap-lg">
+<!-- Restaurant Card 1 -->
+<div class="glass-card rounded-xl overflow-hidden group hover:scale-[1.02] hover:shadow-[0_20px_40px_rgba(255,83,91,0.15)] transition-all duration-500 border border-white/5 hover:border-primary-container/30">
+<div class="relative h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A close-up shot of a gourmet pasta dish served on a dark matte plate. The dish features handmade tagliatelle with a rich white truffle cream sauce. The lighting is dramatic and focused, highlighting the textures of the food. Dark obsidian background with elegant slate gray accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBcNsc6okDVSh_BBoWc5695fpJAd3vflpxEcFG_7s8BvrIRGVcajcViPt6DekwcGsMjG1736R1mVYJPth1APeQXXr6rFmR22f5TBQpjWF5Lrd50Rrevn6C6U0E2OxTT8gEiv53WoZUBsMArnz6ZgGybsUv0ey1xGlQFcGuNftwsS4kSTOv9d881N2bLt8Or6hM1zDjBWlOQJ51iVmYhw1R4ithHeYpG1y-Gi72hXdhxxG6GoTyk03gsEh1z8zUyAEXrNvP452fuSWq">
+<button class="absolute top-3 right-3 p-2 bg-black/40 backdrop-blur-md rounded-full text-white hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<div class="p-md">
+<div class="flex justify-between items-start mb-xs">
+<h3 class="font-headline-sm text-headline-sm">L'Anima Trattoria</h3>
+<div class="flex items-center gap-xs bg-surface-container-high px-2 py-1 rounded">
+<span class="material-symbols-outlined text-primary-container text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-mono-data text-mono-data">4.9</span>
+</div>
+</div>
+<p class="text-on-surface-variant text-body-sm mb-md">Authentic Italian • Handmade Pasta • $$$</p>
+<div class="flex items-center justify-between border-t border-white/5 pt-md">
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span class="text-body-sm">25-35 min</span>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">pedal_bike</span>
+<span class="text-body-sm">Free</span>
+</div>
+</div>
+<button class="text-primary-container font-label-bold text-label-bold flex items-center gap-xs hover:gap-sm transition-all">
+                                VIEW MENU <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Restaurant Card 2 -->
+<div class="glass-card rounded-xl overflow-hidden group hover:scale-[1.02] hover:shadow-[0_20px_40px_rgba(255,83,91,0.15)] transition-all duration-500 border border-white/5 hover:border-primary-container/30">
+<div class="relative h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A modern fusion dish featuring seared scallops with a vibrant green herb oil and edible flowers. The plate is a minimalist gray ceramic. Background is softly blurred, showing a dark, upscale restaurant interior with warm point lights reflecting off polished surfaces. High contrast and cinematic depth." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtnvhjBjFTJI374O3B0VztyqwnSZAe1WEL9DkFBMnZjQ4xz9hSoUr895QbJ1Iv9D-bHkXtTvaBsJylsZB7i9RY3lOA3PvS9-AlyAHUMPiUX6J_qW5PF1AXtciudbIP513ZfOlODpPDuJgzg6uzHfxn4m-fWBvxokohW-h8Cz3IWP4H37bXwUwm3dB_Z5FrPAhV18kSpJ5pXhKEBEEm881_8x2AALpcyIxJe8oNWB7qks6pP9fq2-YLnqJLDhjdTbihsSyuhIHb4gwC">
+<button class="absolute top-3 right-3 p-2 bg-black/40 backdrop-blur-md rounded-full text-white hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<div class="p-md">
+<div class="flex justify-between items-start mb-xs">
+<h3 class="font-headline-sm text-headline-sm">Lumina Fusion</h3>
+<div class="flex items-center gap-xs bg-surface-container-high px-2 py-1 rounded">
+<span class="material-symbols-outlined text-primary-container text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-mono-data text-mono-data">4.7</span>
+</div>
+</div>
+<p class="text-on-surface-variant text-body-sm mb-md">Global Fusion • Seafood • $$$$</p>
+<div class="flex items-center justify-between border-t border-white/5 pt-md">
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span class="text-body-sm">40-50 min</span>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">pedal_bike</span>
+<span class="text-body-sm">$5.00</span>
+</div>
+</div>
+<button class="text-primary-container font-label-bold text-label-bold flex items-center gap-xs hover:gap-sm transition-all">
+                                VIEW MENU <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Restaurant Card 3 -->
+<div class="glass-card rounded-xl overflow-hidden group hover:scale-[1.02] hover:shadow-[0_20px_40px_rgba(255,83,91,0.15)] transition-all duration-500 border border-white/5 hover:border-primary-container/30">
+<div class="relative h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A vibrant, fresh poke bowl with tuna, avocado, mango, and edamame. The wooden bowl sits on a dark slate surface. Natural, bright lighting from one side creates soft shadows. The overall aesthetic is clean, healthy, and premium, using a dark base with high-saturation food colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCb3m_qGHXkak_kxvlIhU30z_pg_adKhKtTO-ucpLgKooGVl__JVhOb6qm0EqShajkM7lWKGMMSkqDpzXcavVOVTYQ7yNoJTkFsEHV28fdVu_4B2Y4wsffIhuUhlqhZ7-nUtc8e4HZBq0u4KG-5VgUwEGWMgTXCPaqDoaU72EgcvwCJryEOt12SjJoq-LTJ_ip5znOxxOhE9unZPX672F7L5NHacdDp5cj-ZWiQMs3oMoEpxMGh0nXf7-NEGmnxtClmhD-ngEb-oc2o">
+<button class="absolute top-3 right-3 p-2 bg-black/40 backdrop-blur-md rounded-full text-white hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<div class="p-md">
+<div class="flex justify-between items-start mb-xs">
+<h3 class="font-headline-sm text-headline-sm">Pacific Harvest</h3>
+<div class="flex items-center gap-xs bg-surface-container-high px-2 py-1 rounded">
+<span class="material-symbols-outlined text-primary-container text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-mono-data text-mono-data">4.8</span>
+</div>
+</div>
+<p class="text-on-surface-variant text-body-sm mb-md">Hawaiian • Healthy • $$</p>
+<div class="flex items-center justify-between border-t border-white/5 pt-md">
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span class="text-body-sm">15-25 min</span>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">pedal_bike</span>
+<span class="text-body-sm">Free</span>
+</div>
+</div>
+<button class="text-primary-container font-label-bold text-label-bold flex items-center gap-xs hover:gap-sm transition-all">
+                                VIEW MENU <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Restaurant Card 4 -->
+<div class="glass-card rounded-xl overflow-hidden group hover:scale-[1.02] hover:shadow-[0_20px_40px_rgba(255,83,91,0.15)] transition-all duration-500 border border-white/5 hover:border-primary-container/30">
+<div class="relative h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A variety of gourmet tacos on a long dark platter. The lighting is atmospheric, catching the steam from the fresh tortillas and the glistening marinades. Deep reds and ambers dominate the color palette. Set against a dark, slightly textured background for a high-end feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4t--Pa-u4bRYEWhY11hYCM70YhOYqAU4YiS9IJY3D86CdATtJ-FB6QZbMfPuTQyZc1lmdGkjSPinY7-FQ2ysXYDgB7wR20C_udFmLLN0R-shYpKRaoqeE6amABqjEJoBt9PGYbJWGywh8FdwXiIacb0IbRD2Wm8vh6ll49KtP4-j_LUeWRhq2vF_9cb4Hgh5KKHS6OMMJwx8r8o8PFtijB2yYiDZQj7DoVoVoPYihX0j0WUK5eP9rL-YRQVa-1pi1mPrk0jSPQqR-">
+<button class="absolute top-3 right-3 p-2 bg-black/40 backdrop-blur-md rounded-full text-white hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<div class="p-md">
+<div class="flex justify-between items-start mb-xs">
+<h3 class="font-headline-sm text-headline-sm">Aztec Ember</h3>
+<div class="flex items-center gap-xs bg-surface-container-high px-2 py-1 rounded">
+<span class="material-symbols-outlined text-primary-container text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-mono-data text-mono-data">4.6</span>
+</div>
+</div>
+<p class="text-on-surface-variant text-body-sm mb-md">Modern Mexican • Grill • $$$</p>
+<div class="flex items-center justify-between border-t border-white/5 pt-md">
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span class="text-body-sm">30-45 min</span>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">pedal_bike</span>
+<span class="text-body-sm">$2.00</span>
+</div>
+</div>
+<button class="text-primary-container font-label-bold text-label-bold flex items-center gap-xs hover:gap-sm transition-all">
+                                VIEW MENU <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<div class="flex justify-center mt-xl gap-sm">
+<button class="w-10 h-10 rounded-lg glass-card flex items-center justify-center hover:bg-white/5 transition-colors">1</button>
+<button class="w-10 h-10 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center">2</button>
+<button class="w-10 h-10 rounded-lg glass-card flex items-center justify-center hover:bg-white/5 transition-colors">3</button>
+<span class="w-10 h-10 flex items-center justify-center">...</span>
+<button class="w-10 h-10 rounded-lg glass-card flex items-center justify-center hover:bg-white/5 transition-colors">12</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Map FAB (Floating Action Button) -->
+<button class="fixed bottom-gutter right-gutter bg-primary-container text-on-primary-container w-14 h-14 rounded-full crimson-glow flex items-center justify-center hover:scale-110 active:scale-95 transition-transform z-40 lg:hidden">
+<span class="material-symbols-outlined">map</span>
+</button>
+<!-- Footer -->
+<footer class="w-full py-xl bg-surface border-t border-outline-variant">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-gutter max-w-container-max mx-auto">
+<div class="flex flex-col gap-md">
+<span class="font-headline-sm text-headline-sm font-bold text-primary">EPICURE</span>
+<p class="font-body-sm text-on-surface-variant max-w-[240px]">Redefining the standard of luxury hospitality and seamless restaurant ecosystems.</p>
+</div>
+<div>
+<h4 class="font-label-bold text-label-bold text-primary uppercase tracking-widest mb-md">Company</h4>
+<ul class="space-y-sm">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors font-body-sm" href="#">Sustainability</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors font-body-sm" href="#">Careers</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors font-body-sm" href="#">Partner Portal</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-bold text-label-bold text-primary uppercase tracking-widest mb-md">Legal</h4>
+<ul class="space-y-sm">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors font-body-sm" href="#">Privacy Policy</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors font-body-sm" href="#">Terms of Service</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-bold text-label-bold text-primary uppercase tracking-widest mb-md">Subscribe</h4>
+<p class="font-body-sm text-on-surface-variant mb-md">Join the Epicure Inner Circle for exclusive invites.</p>
+<div class="flex gap-2">
+<input class="glass-input rounded-lg px-3 py-2 text-body-sm w-full focus:outline-none focus:ring-1 focus:ring-primary-container" placeholder="Email Address" type="email">
+<button class="bg-primary-container text-on-primary-container px-4 py-2 rounded-lg transition-transform active:scale-95"><span class="material-symbols-outlined">send</span></button>
+</div>
+</div>
+</div>
+<div class="mt-xl text-center border-t border-white/5 pt-lg px-gutter">
+<p class="text-on-surface-variant font-label-bold text-[10px] tracking-widest">© 2024 EPICURE ECOSYSTEM. ALL RIGHTS RESERVED.</p>
+</div>
+</footer>
+<script>
+    // Initialize 3D Brand Animation
+    const container = document.getElementById('brand-animation');
+    const initThreeJS = () => {
+        const width = container.clientWidth;
+        const height = container.clientHeight;
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+
+        renderer.setSize(width, height);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        container.appendChild(renderer.domElement);
+
+        const group = new THREE.Group();
+        const geometry = new THREE.TorusKnotGeometry(1.5, 0.4, 128, 32);
+        const material = new THREE.MeshPhongMaterial({ 
+            color: 0xE63946, 
+            shininess: 100,
+            specular: 0x111111 
+        });
+
+        const mesh = new THREE.Mesh(geometry, material);
+        mesh.scale.set(0.6, 0.6, 0.6); // Scale down to fit the nav
+        group.add(mesh);
+        scene.add(group);
+
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
+        scene.add(ambientLight);
+
+        const pointLight = new THREE.PointLight(0xffffff, 1.5);
+        pointLight.position.set(5, 5, 5);
+        scene.add(pointLight);
+
+        camera.position.z = 5;
+
+        function animate() {
+            requestAnimationFrame(animate);
+            group.rotation.y += 0.015;
+            group.rotation.x += 0.008;
+            group.position.y = Math.sin(Date.now() * 0.002) * 0.1;
+            renderer.render(scene, camera);
+        }
+
+        window.addEventListener('resize', () => {
+            const w = container.clientWidth;
+            const h = container.clientHeight;
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+            renderer.setSize(w, h);
+        });
+
+        animate();
+    };
+    initThreeJS();
+
+    // Micro-interactions and subtle effects
+    document.querySelectorAll('.glass-card').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            card.style.setProperty('--mouse-x', `${x}px`);
+            card.style.setProperty('--mouse-y', `${y}px`);
+        });
+    });
+
+    // Simple smooth scroll for the carousel buttons
+    const carousel = document.querySelector('.overflow-x-auto');
+    document.querySelectorAll('button').forEach(btn => {
+        if (btn.querySelector('.material-symbols-outlined')?.textContent === 'chevron_right') {
+            btn.addEventListener('click', () => {
+                carousel.scrollBy({ left: 400, behavior: 'smooth' });
+            });
+        }
+        if (btn.querySelector('.material-symbols-outlined')?.textContent === 'chevron_left') {
+            btn.addEventListener('click', () => {
+                carousel.scrollBy({ left: -400, behavior: 'smooth' });
+            });
+        }
+    });
+</script>
+</body></html>

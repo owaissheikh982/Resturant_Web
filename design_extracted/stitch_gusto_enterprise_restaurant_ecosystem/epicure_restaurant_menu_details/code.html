@@ -1,0 +1,461 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>EPICURE | Premium Dining Experience</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&amp;family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(31, 41, 55, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .crimson-glow {
+            box-shadow: 0px 10px 30px rgba(230, 57, 70, 0.2);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #131313;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #353534;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ffb3b1;
+        }
+        .menu-category-active {
+            color: #ffb3b1;
+            border-left: 2px solid #ffb3b1;
+            padding-left: 12px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-high": "#2a2a2a",
+                      "on-secondary": "#27313f",
+                      "surface-container-highest": "#353534",
+                      "inverse-surface": "#e5e2e1",
+                      "on-secondary-fixed-variant": "#3d4756",
+                      "inverse-primary": "#bb152c",
+                      "surface-dim": "#131313",
+                      "inverse-on-surface": "#313030",
+                      "surface": "#131313",
+                      "tertiary": "#6fd8cc",
+                      "on-tertiary": "#003733",
+                      "on-secondary-container": "#afb9cb",
+                      "on-error": "#690005",
+                      "on-error-container": "#ffdad6",
+                      "surface-container": "#201f1f",
+                      "surface-tint": "#ffb3b1",
+                      "surface-container-low": "#1c1b1b",
+                      "outline": "#ab8987",
+                      "tertiary-container": "#2fa096",
+                      "on-primary-container": "#5b000e",
+                      "surface-variant": "#353534",
+                      "on-background": "#e5e2e1",
+                      "outline-variant": "#5b403f",
+                      "background": "#131313",
+                      "on-surface-variant": "#e4bebc",
+                      "primary-container": "#ff535b",
+                      "primary": "#ffb3b1",
+                      "on-primary-fixed-variant": "#92001c",
+                      "secondary-fixed-dim": "#bdc7d9",
+                      "primary-fixed": "#ffdad8",
+                      "on-tertiary-fixed": "#00201d",
+                      "error": "#ffb4ab",
+                      "tertiary-fixed": "#8cf4e8",
+                      "secondary-container": "#404a59",
+                      "on-primary": "#680011",
+                      "surface-container-lowest": "#0e0e0e",
+                      "surface-bright": "#3a3939",
+                      "secondary": "#bdc7d9",
+                      "on-secondary-fixed": "#121c2a",
+                      "on-tertiary-fixed-variant": "#00504a",
+                      "on-primary-fixed": "#410007",
+                      "primary-fixed-dim": "#ffb3b1",
+                      "on-tertiary-container": "#00302c",
+                      "secondary-fixed": "#d9e3f6",
+                      "on-surface": "#e5e2e1",
+                      "error-container": "#93000a",
+                      "tertiary-fixed-dim": "#6fd8cc"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "lg": "24px",
+                      "container-max": "1440px",
+                      "md": "16px",
+                      "gutter": "24px",
+                      "xs": "4px",
+                      "unit": "4px",
+                      "sm": "8px",
+                      "xl": "48px"
+              },
+              "fontFamily": {
+                      "headline-md": ["Outfit"],
+                      "display-lg": ["Outfit"],
+                      "body-sm": ["Inter"],
+                      "mono-data": ["Inter"],
+                      "headline-sm": ["Outfit"],
+                      "body-md": ["Inter"],
+                      "display-lg-mobile": ["Outfit"],
+                      "label-bold": ["Inter"],
+                      "body-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "mono-data": ["14px", {"lineHeight": "20px", "letterSpacing": "-0.01em", "fontWeight": "500"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-bold": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-white">
+<!-- Top Navigation -->
+<nav class="fixed top-0 w-full z-50 bg-slate-gray/60 backdrop-blur-xl border-b border-white/10 shadow-xl">
+<div class="flex justify-between items-center h-20 px-gutter max-w-container-max mx-auto">
+<div class="flex items-center gap-xl">
+<a class="font-headline-md text-headline-md font-bold tracking-tighter text-primary" href="#">EPICURE</a>
+<div class="hidden md:flex gap-lg items-center">
+<a class="font-label-bold text-label-bold text-primary font-bold border-b-2 border-primary pb-1" href="#">Reservations</a>
+<a class="font-label-bold text-label-bold text-on-surface hover:text-primary transition-colors" href="#">Catering</a>
+<a class="font-label-bold text-label-bold text-on-surface hover:text-primary transition-colors" href="#">Events</a>
+<a class="font-label-bold text-label-bold text-on-surface hover:text-primary transition-colors" href="#">Membership</a>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="px-md py-sm font-label-bold text-label-bold text-on-surface hover:bg-white/5 transition-all duration-300 rounded-lg">Location</button>
+<button class="px-lg py-sm bg-primary-container text-white font-label-bold text-label-bold rounded-lg scale-95 active:scale-90 transition-transform">Sign In</button>
+</div>
+</div>
+</nav>
+<main class="pt-20">
+<!-- Cinematic Hero Header -->
+<section class="relative h-[614px] min-h-[400px] w-full overflow-hidden">
+<div class="absolute inset-0">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-[10000ms] scale-110 hover:scale-100" data-alt="A cinematic, low-light interior shot of a luxury fine-dining restaurant. The scene features dark obsidian surfaces, warm ember-like accent lighting, and impeccably set tables with sparkling crystal glassware. Large floor-to-ceiling windows reveal a misty, blurred urban skyline at dusk. The mood is authoritative, quiet, and sophisticated, reflecting a premium obsidian-and-crimson aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAWTfVPY_2kJAWwGu781fFyr-3LO21BiALBbrtyYZhV7tDVMXpB1ZmZwstvoWlXML16ihnhrNr-7C5aezCoqaUZrnXJhEkuXYYg6EaAAXXQ_NAm3oaEmBCy4-Rbm4--uKyRwWWPojawZySIr0b5ICWS0LPiu1JRTfbMyhaqhC3r0CiCT86Qk7YvZJFvm-Fx5HCgSaOTeYr-p2YIiMmPNq2aVJ5bf770MUdfq19uewlbZid9_fBCQuIqbfYlFcDxXZEBW4H31niBRvTw')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent"></div>
+</div>
+<div class="relative h-full max-w-container-max mx-auto px-gutter flex flex-col justify-end pb-xl">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-lg">
+<div class="space-y-sm">
+<div class="flex items-center gap-sm">
+<span class="px-sm py-xs bg-primary-container/20 text-primary font-label-bold text-[10px] uppercase tracking-widest rounded">Michelin Recommended</span>
+<div class="flex items-center gap-xs text-primary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-bold text-label-bold">4.9 (1.2k+ Reviews)</span>
+</div>
+</div>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-white">L'Artiste Culinaire</h1>
+<p class="font-body-lg text-on-surface-variant max-w-2xl">Exquisite French-Japanese fusion crafted with precision in the heart of the culinary district.</p>
+</div>
+<div class="flex gap-md mb-xs">
+<div class="glass-card px-lg py-md rounded-xl flex flex-col items-center">
+<span class="font-label-bold text-label-bold text-on-surface-variant uppercase">Delivery</span>
+<span class="font-headline-sm text-headline-sm text-white">25-35 min</span>
+</div>
+<div class="glass-card px-lg py-md rounded-xl flex flex-col items-center">
+<span class="font-label-bold text-label-bold text-on-surface-variant uppercase">Fee</span>
+<span class="font-headline-sm text-headline-sm text-white">$4.50</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Menu Navigation & Content -->
+<section class="max-w-container-max mx-auto px-gutter py-xl flex flex-col lg:flex-row gap-gutter">
+<!-- Left: Floating Sidebar Navigation -->
+<aside class="hidden lg:block w-64 shrink-0">
+<div class="sticky top-28 space-y-md">
+<h3 class="font-label-bold text-label-bold text-on-surface-variant uppercase tracking-widest px-md">Categories</h3>
+<nav class="flex flex-col gap-xs">
+<a class="py-sm px-md font-label-bold text-label-bold menu-category-active transition-all" href="#signature">Signature Dishes</a>
+<a class="py-sm px-md font-label-bold text-label-bold text-on-surface-variant hover:text-primary transition-all" href="#appetizers">Appetizers</a>
+<a class="py-sm px-md font-label-bold text-label-bold text-on-surface-variant hover:text-primary transition-all" href="#mains">Main Courses</a>
+<a class="py-sm px-md font-label-bold text-label-bold text-on-surface-variant hover:text-primary transition-all" href="#desserts">Artisanal Desserts</a>
+<a class="py-sm px-md font-label-bold text-label-bold text-on-surface-variant hover:text-primary transition-all" href="#drinks">Cocktails &amp; Wine</a>
+</nav>
+</div>
+</aside>
+<!-- Middle: Menu Grid -->
+<div class="flex-grow space-y-xl">
+<!-- Category: Signature -->
+<div class="space-y-lg" id="signature">
+<div class="flex items-center gap-md">
+<h2 class="font-headline-md text-headline-md text-white">Signature Dishes</h2>
+<div class="h-[1px] flex-grow bg-outline-variant/30"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<!-- Menu Item 1 -->
+<div class="glass-card group p-md rounded-xl flex gap-md hover:border-primary/30 transition-all duration-300">
+<div class="w-32 h-32 rounded-lg overflow-hidden shrink-0">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A top-down ultra-detailed macro photograph of a Wagyu beef tartare dish served on a dark slate plate. The meat is garnished with gold leaf, a perfectly round quail egg yolk, and micro-greens. The lighting is dramatic and moody, focusing on the textures and vibrant red of the beef against the obsidian background. High-end gourmet presentation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuASzeKqQgTU2lhk8vsnC3cJdRqOSSo2pyvHmHCOJH5VytUy4a3iyGpkxMTbD2ghefjrTTJmIeDKbeyJaik1mD-kG6fb2UM-bpoD_WNdHJKhg-HTygfSbIVcjERzY945k-0WgmrYn_vmIKaSbpdDqM8XqfCqtWFtB9UQr7zvOcNSm2b1XzL3FqbBtkHcVgWVc3L1Y42WNwWOhsQxvLl7Bz7kraeZTA6h9DaAxrix5y9GGVP0OPhTwhE1aI6piw4YetW4ZdnVnP5Ib0Za">
+</div>
+<div class="flex flex-col justify-between py-xs">
+<div>
+<div class="flex justify-between items-start">
+<h4 class="font-headline-sm text-[18px] text-white">Truffle Wagyu Tartare</h4>
+<span class="font-mono-data text-primary font-bold">$38</span>
+</div>
+<p class="font-body-sm text-on-surface-variant mt-xs line-clamp-2">Hand-cut A5 Wagyu, black winter truffle, cured yolk, sourdough tuile.</p>
+</div>
+<button class="mt-sm flex items-center justify-center gap-xs bg-white/5 hover:bg-primary-container text-white py-1.5 px-4 rounded-lg font-label-bold text-[11px] transition-all uppercase tracking-wider active:scale-95">
+<span class="material-symbols-outlined text-[16px]">add</span> Add to order
+                                </button>
+</div>
+</div>
+<!-- Menu Item 2 -->
+<div class="glass-card group p-md rounded-xl flex gap-md hover:border-primary/30 transition-all duration-300">
+<div class="w-32 h-32 rounded-lg overflow-hidden shrink-0">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Close-up of a seared Hokkaido scallop dish with a vibrant saffron foam and coral-colored tuile. The dish is presented in a deep obsidian ceramic bowl, with delicate drops of herb oil. Soft cinematic lighting highlights the glossy textures of the seafood. Modern minimalist plating in a dark luxury setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVtefMASCRK4KiTl4bMCqozLSRC-xyyWjjiI5US1k9j2WdXNIuiry8Cz2HZKj5kUNc6QwhFHiVUEu2qS2Y8P4uLo1rKecSALpPoNgGIGbFzY83jViwqzvIQTW0w8-FRDAPzRI-P6njdXApMc6Kv_5swNGEa4fTeIpCvi1z_GpPwOJ2RdQUeQjNx6QwgeXyVCzTqId7lAuMYqEBu7Q0TLP8PH1Z7IyCjt0J_lJNi60Y2HhqSsIKP-rjZCuy592EXqSd5iM4qrjEwSoF">
+</div>
+<div class="flex flex-col justify-between py-xs">
+<div>
+<div class="flex justify-between items-start">
+<h4 class="font-headline-sm text-[18px] text-white">Saffron Hokkaido Scallops</h4>
+<span class="font-mono-data text-primary font-bold">$42</span>
+</div>
+<p class="font-body-sm text-on-surface-variant mt-xs line-clamp-2">Pan-seared scallops, saffron infusion, edamame purée, citrus emulsion.</p>
+</div>
+<button class="mt-sm flex items-center justify-center gap-xs bg-white/5 hover:bg-primary-container text-white py-1.5 px-4 rounded-lg font-label-bold text-[11px] transition-all uppercase tracking-wider active:scale-95">
+<span class="material-symbols-outlined text-[16px]">add</span> Add to order
+                                </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Category: Mains -->
+<div class="space-y-lg pt-md" id="mains">
+<div class="flex items-center gap-md">
+<h2 class="font-headline-md text-headline-md text-white">Main Courses</h2>
+<div class="h-[1px] flex-grow bg-outline-variant/30"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<!-- Menu Item 3 -->
+<div class="glass-card group p-md rounded-xl flex gap-md hover:border-primary/30 transition-all duration-300">
+<div class="w-32 h-32 rounded-lg overflow-hidden shrink-0">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A masterfully prepared duck breast glazed with a dark cherry reduction, sliced to reveal a perfect medium-pink center. Accompanied by charred baby carrots and parsnip silk. The lighting is focused and warm, accentuating the glossy glaze and the crisp skin of the duck. Dark, moody, high-contrast culinary photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8IrashwBWn0WL-Q4Rl7b23HMSteMKUjorUSAgtENSioE1LeoKKEDPzmfX1m1wgZImSYHovg4xm8nE43F5pBLsWIGtzw55ZuuLDhs6P0vOgSyq2Y8YxBRa6OuzHod3HQmeKUAHh-GDeoO7BnvmVcj1HtTYSNt0PAJDKOpx1bPSO0Qda2wMUV93u8XX9sE9ZptMUGQ_F0X1LeYwFwF4qJ6JEfkk5R3-dEq6_HL12ObE_mMT0beosvYqi4MLzCEz1U-mcA8i2ByUC0xv">
+</div>
+<div class="flex flex-col justify-between py-xs">
+<div>
+<div class="flex justify-between items-start">
+<h4 class="font-headline-sm text-[18px] text-white">Glazed Magret Duck</h4>
+<span class="font-mono-data text-primary font-bold">$54</span>
+</div>
+<p class="font-body-sm text-on-surface-variant mt-xs line-clamp-2">Cherry-balsamic reduction, parsnip silk, charred heirloom carrots.</p>
+</div>
+<button class="mt-sm flex items-center justify-center gap-xs bg-white/5 hover:bg-primary-container text-white py-1.5 px-4 rounded-lg font-label-bold text-[11px] transition-all uppercase tracking-wider active:scale-95">
+<span class="material-symbols-outlined text-[16px]">add</span> Add to order
+                                </button>
+</div>
+</div>
+<!-- Menu Item 4 -->
+<div class="glass-card group p-md rounded-xl flex gap-md hover:border-primary/30 transition-all duration-300">
+<div class="w-32 h-32 rounded-lg overflow-hidden shrink-0">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A slow-cooked short rib of beef glazed in a deep mahogany soy reduction, falling off the bone. Served on a bed of smoky potato espuma with pickled shimeji mushrooms. Shot in a high-contrast style with sharp highlights on the glazed meat. Obsidian plate, dark background, premium dining aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSapzP39OKxlBw5h4m-Bi2pF9wFW9oytpF_6AQvPRV23ZZxG-XBOrLQ0FwqZ31AMowuHw9fMGvMuk4Q7_TqWovbGh6BgX-pM8pSjnc8sls9eJvS6FJWqlMZYNzzkPKsBnd1ytcYPKV8t0lygmjavA42i6NXKX2TuQj8bSr1g-SejBJnZ6cOyqKaIE4MqZPryVTFFPpPiL28P9zwhZO9gpky6iY952hed5pe5iGsWaLtIZ3odJ4ippuziplUMOjfsziBDDoNTu6Hb0_">
+</div>
+<div class="flex flex-col justify-between py-xs">
+<div>
+<div class="flex justify-between items-start">
+<h4 class="font-headline-sm text-[18px] text-white">48-Hour Short Rib</h4>
+<span class="font-mono-data text-primary font-bold">$62</span>
+</div>
+<p class="font-body-sm text-on-surface-variant mt-xs line-clamp-2">Soy-braised beef, smoky potato espuma, pickled shimeji, red wine jus.</p>
+</div>
+<button class="mt-sm flex items-center justify-center gap-xs bg-white/5 hover:bg-primary-container text-white py-1.5 px-4 rounded-lg font-label-bold text-[11px] transition-all uppercase tracking-wider active:scale-95">
+<span class="material-symbols-outlined text-[16px]">add</span> Add to order
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right: Sticky Cart Sidebar -->
+<aside class="w-full lg:w-96 shrink-0">
+<div class="sticky top-28 space-y-md">
+<div class="glass-card rounded-2xl overflow-hidden crimson-glow">
+<div class="p-lg bg-white/5 border-b border-white/10 flex justify-between items-center">
+<h3 class="font-headline-sm text-headline-sm text-white flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">shopping_bag</span>
+                                Your Order
+                            </h3>
+<span class="bg-primary-container text-white px-2 py-0.5 rounded text-[10px] font-bold uppercase">2 Items</span>
+</div>
+<div class="p-lg space-y-lg max-h-[400px] overflow-y-auto">
+<!-- Cart Item 1 -->
+<div class="flex gap-md">
+<div class="w-12 h-12 bg-surface-container rounded-lg shrink-0 flex items-center justify-center font-bold text-white">1x</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<h5 class="font-label-bold text-white">Truffle Wagyu Tartare</h5>
+<span class="font-mono-data text-white">$38</span>
+</div>
+<div class="flex items-center gap-sm mt-xs">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">remove_circle</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Cart Item 2 -->
+<div class="flex gap-md">
+<div class="w-12 h-12 bg-surface-container rounded-lg shrink-0 flex items-center justify-center font-bold text-white">1x</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<h5 class="font-label-bold text-white">Saffron Scallops</h5>
+<span class="font-mono-data text-white">$42</span>
+</div>
+<div class="flex items-center gap-sm mt-xs">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">remove_circle</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="p-lg bg-surface-container-high space-y-md">
+<div class="space-y-xs">
+<div class="flex justify-between text-on-surface-variant font-body-sm">
+<span>Subtotal</span>
+<span class="font-mono-data">$80.00</span>
+</div>
+<div class="flex justify-between text-on-surface-variant font-body-sm">
+<span>Delivery Fee</span>
+<span class="font-mono-data">$4.50</span>
+</div>
+<div class="flex justify-between text-white font-bold pt-sm border-t border-white/5">
+<span class="font-headline-sm">Total</span>
+<span class="font-headline-sm text-primary">$84.50</span>
+</div>
+</div>
+<button class="w-full bg-primary-container text-white py-4 rounded-xl font-headline-sm flex items-center justify-center gap-md hover:brightness-110 active:scale-95 transition-all shadow-lg shadow-primary-container/20">
+                                Checkout Now
+                                <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="glass-card p-md rounded-xl flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-tertiary/10 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">verified</span>
+</div>
+<div>
+<p class="font-label-bold text-white text-[11px] uppercase tracking-wide">Elite Member Perk</p>
+<p class="font-body-sm text-on-surface-variant">Free delivery applied to this order.</p>
+</div>
+</div>
+</div>
+</aside>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-xl bg-surface border-t border-outline-variant mt-xl">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-gutter max-w-container-max mx-auto">
+<div class="space-y-md col-span-1 md:col-span-1">
+<div class="font-headline-sm text-headline-sm font-bold text-primary">EPICURE</div>
+<p class="font-body-sm text-on-surface-variant">Defining the future of luxury culinary logistics and high-performance dining ecosystems.</p>
+</div>
+<div class="space-y-sm">
+<h4 class="font-label-bold text-label-bold text-white uppercase tracking-widest">Platform</h4>
+<ul class="space-y-xs">
+<li><a class="font-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="font-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a></li>
+<li><a class="font-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Sustainability</a></li>
+</ul>
+</div>
+<div class="space-y-sm">
+<h4 class="font-label-bold text-label-bold text-white uppercase tracking-widest">Company</h4>
+<ul class="space-y-xs">
+<li><a class="font-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Careers</a></li>
+<li><a class="font-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Partner Portal</a></li>
+<li><a class="font-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Media Kit</a></li>
+</ul>
+</div>
+<div class="space-y-sm">
+<h4 class="font-label-bold text-label-bold text-white uppercase tracking-widest">Support</h4>
+<p class="font-body-sm text-on-surface-variant">concierge@epicure.com</p>
+<div class="flex gap-md mt-md">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">public</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">star</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">restaurant</span>
+</div>
+</div>
+</div>
+<div class="mt-xl pt-lg border-t border-white/5 text-center">
+<p class="font-label-bold text-label-bold text-on-surface-variant opacity-80">© 2024 EPICURE ECOSYSTEM. ALL RIGHTS RESERVED.</p>
+</div>
+</footer>
+<script>
+        // Micro-interactions for smooth scrolling and active state navigation
+        document.querySelectorAll('aside nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 120,
+                    behavior: 'smooth'
+                });
+
+                // Update active state
+                document.querySelectorAll('aside nav a').forEach(a => {
+                    a.classList.remove('menu-category-active');
+                    a.classList.add('text-on-surface-variant');
+                });
+                this.classList.add('menu-category-active');
+                this.classList.remove('text-on-surface-variant');
+            });
+        });
+
+        // Simple scroll spy for active navigation highlighting
+        window.addEventListener('scroll', () => {
+            let current = "";
+            const sections = document.querySelectorAll('.flex-grow > div');
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 150) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('aside nav a').forEach(a => {
+                a.classList.remove('menu-category-active');
+                a.classList.add('text-on-surface-variant');
+                if (a.getAttribute('href').includes(current)) {
+                    a.classList.add('menu-category-active');
+                    a.classList.remove('text-on-surface-variant');
+                }
+            });
+        });
+    </script>
+</body></html>
